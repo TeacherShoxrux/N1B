@@ -1,0 +1,34 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using N1B.Data.Entities;
+
+namespace N1B.Data.Entities.Configurations;
+
+public class FavoriteProductConfiguration : IEntityTypeConfiguration<FavoriteProduct>
+{
+    public void Configure(EntityTypeBuilder<FavoriteProduct> builder)
+    {
+        builder.ToTable("favorite_products");
+
+        builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id)
+            .HasColumnName("id")
+            .UseIdentityByDefaultColumn();
+
+        builder.Property(x => x.UserId)
+            .HasColumnName("user_id")
+            .IsRequired();
+
+        builder.Property(x => x.ProductId)
+            .HasColumnName("product_id")
+            .IsRequired();
+
+        builder.HasIndex(x => new { x.UserId, x.ProductId }).IsUnique();
+
+        builder.Property(x => x.CreatedAt)
+            .HasColumnName("created_at");
+
+        builder.Property(x => x.UpdatedAt)
+            .HasColumnName("updated_at");
+    }
+}
